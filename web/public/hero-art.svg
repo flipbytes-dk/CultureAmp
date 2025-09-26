@@ -1,0 +1,22 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(300 200) rotate(45) scale(400 260)">
+      <stop stop-color="#2487FE" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#2487FE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(900 350) rotate(15) scale(420 280)">
+      <stop stop-color="#A78BFA" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 120) rotate(15) scale(260 180)">
+      <stop stop-color="#34D399" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g1)"/>
+  <rect width="1200" height="800" fill="url(#g2)"/>
+  <rect width="1200" height="800" fill="url(#g3)"/>
+  <g opacity="0.15">
+    <path d="M0 600 C200 580 400 640 600 620 C800 600 1000 540 1200 560 L1200 800 L0 800 Z" fill="#2487FE"/>
+  </g>
+</svg>

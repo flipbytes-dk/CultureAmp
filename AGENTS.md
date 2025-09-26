@@ -1,0 +1,20 @@
+# AGENTS.md — Repo Playbook
+- No build system detected (no package.json, go.mod, pyproject). Add Node+TypeScript when code lands.
+- Commands (expected): typecheck: `npx tsc -p .`; lint: `npx eslint . --max-warnings=0`; format: `npx prettier -w .`.
+- Tests: `npx vitest run` (or `npx jest`); single test: `npx vitest run path/to/file.test.ts -t "name"` (or `npx jest path -t "name"`).
+- Build: `npx tsc -p .` to emit JS; binaries/scripts should be wired via npm scripts later.
+- Current structure: [.cursor/rules](file:///Users/dk2/Documents/CultureAmp/.cursor/rules#L1-L4), [context](file:///Users/dk2/Documents/CultureAmp/context#L1-L3), [public](file:///Users/dk2/Documents/CultureAmp/public#L1-L1), [tasks](file:///Users/dk2/Documents/CultureAmp/tasks#L1-L1).
+- Cursor rules (follow when generating docs/tasks): [create-prd.mdc](file:///Users/dk2/Documents/CultureAmp/.cursor/rules/create-prd.mdc#L1-L56), [generate-tasks.mdc](file:///Users/dk2/Documents/CultureAmp/.cursor/rules/generate-tasks.mdc#L1-L125), [login-architecture.mdc](file:///Users/dk2/Documents/CultureAmp/.cursor/rules/login-architecture.mdc#L1-L222), [process-task-list.mdc](file:///Users/dk2/Documents/CultureAmp/.cursor/rules/process-task-list.mdc#L1-L47).
+- No CLAUDE.md, .cursorrules, .windsurfrules, .clinerules, .goosehints, or .github/copilot-instructions.md found.
+- Product context: style and design in [context/style-guide.md](file:///Users/dk2/Documents/CultureAmp/context/style-guide.md#L1-L58) and principles in [context/design-principles.md](file:///Users/dk2/Documents/CultureAmp/context/design-principles.md#L1-L129).
+- PRD in [tasks/prd-cultureamp-assessment-platform.md](file:///Users/dk2/Documents/CultureAmp/tasks/prd-cultureamp-assessment-platform.md#L1-L139); prefer API-first, microservices, JWT auth.
+- Backend guidelines (from login rule): REST endpoints (/auth/*), two-token JWT, DB tables for users/refresh/temp tokens.
+- Code style: TypeScript strict; no `any`; prefer pure functions; side effects isolated; small modules.
+- Imports: relative within feature; shared utils under `src/lib`; group std, third-party, local; no default exports for libraries.
+- Naming: camelCase funcs/vars, PascalCase types/classes, UPPER_SNAKE for consts and env; file names kebab-case.
+- Errors: throw Error with codes; never swallow; return 4xx/5xx JSON `{error, code, details}`; log server-side only.
+- Tests: colocate `*.test.ts` alongside code; use Jest/Vitest; mock IO; aim for fast unit tests.
+- Formatting: Prettier defaults (2 spaces, semicolons, single quotes allowed); ESLint with typescript-eslint; 100-char line limit.
+- Git: conventional commits; small PRs; update tasks per [.cursor rules](file:///Users/dk2/Documents/CultureAmp/.cursor/rules/process-task-list.mdc#L26-L47).
+- Envs: keep secrets in `.env.local`; never commit; document required envs in README when adding services.
+- Acceptance: pass typecheck → lint → tests → build before merging; when missing, create scripts and CI.
